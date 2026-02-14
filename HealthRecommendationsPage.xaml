@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M5BMINav.HealthRecommendationsPage"
+             Title="Recommendations"
+             BackgroundColor="#F6F7FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Personalized Recommendations"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#101828"/>
+
+            <Frame Padding="16" CornerRadius="18" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="LblHeader"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#101828"/>
+
+                    <Label x:Name="LblRecs"
+                           FontSize="14"
+                           TextColor="#344054"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Back to BMI Result"
+                    Padding="16"
+                    CornerRadius="18"
+                    FontAttributes="Bold"
+                    BackgroundColor="#0a0e29"
+                    TextColor="White"
+                    Clicked="BtnBackToResult_Clicked"/>
+
+            <Button Text="Back to Input"
+                    Padding="16"
+                    CornerRadius="18"
+                    FontAttributes="Bold"
+                    BackgroundColor="#E5E7EB"
+                    TextColor="#101828"
+                    Clicked="BtnBackToInput_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

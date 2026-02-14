@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M5BMINav.TapPage"
+             Title="BMI Calculator"
+             BackgroundColor="#F6F7FB">
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Text="BMI Calculator"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#101828" />
+
+            <!-- Gender cards -->
+            <Grid Grid.Row="1" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Frame x:Name="FrameMale"
+                       Grid.Column="0"
+                       Padding="18"
+                       CornerRadius="18"
+                       HasShadow="True"
+                       BackgroundColor="White"
+                       BorderColor="#0a0e29">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Image Source="male.png" HeightRequest="90"/>
+                        <Label Text="Male"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#101828"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="TapMale_Tapped"/>
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <Frame x:Name="FrameFemale"
+                       Grid.Column="1"
+                       Padding="18"
+                       CornerRadius="18"
+                       HasShadow="True"
+                       BackgroundColor="White"
+                       BorderColor="#E5E7EB">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Image Source="female.png" HeightRequest="90"/>
+                        <Label Text="Female"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#101828"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="TapFemale_Tapped"/>
+                    </Frame.GestureRecognizers>
+                </Frame>
+            </Grid>
+
+            <!-- Height slider -->
+            <Frame Grid.Row="2"
+                   Padding="16"
+                   CornerRadius="18"
+                   HasShadow="True"
+                   BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Height (inches)"
+                           FontAttributes="Bold"
+                           TextColor="#101828"/>
+
+                    <Slider x:Name="SliderHeight"
+                            Minimum="0"
+                            Maximum="100"
+                            Value="50"
+                            ValueChanged="SliderHeight_ValueChanged"/>
+
+                    <Label x:Name="LblHeight"
+                           Text="50"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#101828"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Weight slider -->
+            <Frame Grid.Row="3"
+                   Padding="16"
+                   CornerRadius="18"
+                   HasShadow="True"
+                   BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Weight (lbs)"
+                           FontAttributes="Bold"
+                           TextColor="#101828"/>
+
+                    <Slider x:Name="SliderWeight"
+                            Minimum="0"
+                            Maximum="300"
+                            Value="90"
+                            ValueChanged="SliderWeight_ValueChanged"/>
+
+                    <Label x:Name="LblWeight"
+                           Text="90"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#101828"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Grid.Row="4"
+                    Text="Go to BMI Results"
+                    FontSize="16"
+                    Padding="16"
+                    FontAttributes="Bold"
+                    CornerRadius="18"
+                    BackgroundColor="#0a0e29"
+                    TextColor="White"
+                    Clicked="BtnGoToResult_Clicked"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>
